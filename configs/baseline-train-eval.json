@@ -1,0 +1,50 @@
+{
+  "seed": 7,
+  "mode": "train_then_eval",
+  "output_dir": "artifacts/baseline-train-eval",
+  "encoder": {
+    "name": "sticker-v1"
+  },
+  "model": {
+    "name": "mlp-policy-v1",
+    "params": {
+      "hidden_sizes": [64, 64],
+      "activation": "relu"
+    }
+  },
+  "trainer": {
+    "name": "supervised-v1"
+  },
+  "inference": [
+    {
+      "name": "greedy-v1"
+    },
+    {
+      "name": "temperature-v1",
+      "params": {
+        "temperature": 0.8
+      }
+    },
+    {
+      "name": "beam-v1",
+      "params": {
+        "width": 3,
+        "horizon": 4
+      }
+    }
+  ],
+  "train": {
+    "samples": 80,
+    "scramble_depths": [1, 2, 3, 4],
+    "val_split": 0.2,
+    "epochs": 10,
+    "batch_size": 32,
+    "learning_rate": 0.05,
+    "patience": 3
+  },
+  "eval": {
+    "depths": [1, 2, 3, 4],
+    "episodes_per_depth": 12,
+    "max_moves": 12
+  }
+}

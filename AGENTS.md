@@ -19,3 +19,7 @@ Add your project-specific conventions here. For example:
 - Naming conventions
 - Team workflows
 - Custom tooling
+
+# Testing
+
+Use the runTests tool.

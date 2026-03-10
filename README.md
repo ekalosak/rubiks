@@ -1,6 +1,6 @@
 # Rubiks
 
-An RL gym and agent for solving Rubiks cubes.
+A 2x2x2 Rubik's Cube environment and experiment platform for CPU training, inference strategy comparisons, and reproducible evaluation runs.
 
 ## Usage
 
@@ -27,6 +27,46 @@ REPL commands:
 Run tests:
 
 	uv run pytest
+
+Run end-to-end baseline experiment:
+
+	uv run python -c "from rubiks import run_experiment_from_path; run_experiment_from_path('configs/baseline-train-eval.json')"
+
+This writes `checkpoint.npz`, `metrics.json`, and `config.snapshot.json` under the configured output directory.
+
+Run eval-only using a saved checkpoint:
+
+	uv run python -c "from rubiks import run_experiment_from_path; run_experiment_from_path('configs/baseline-eval-only.json')"
+
+## Experiment Platform
+
+The platform is config-driven and registry-based so components can be swapped without changing the runner orchestration.
+
+Component families:
+- encoder
+- model
+- trainer
+- inference strategy
+
+Built-in baseline components:
+- sticker-v1 encoder
+- mlp-policy-v1 model
+- supervised-v1 trainer
+- greedy-v1, temperature-v1, beam-v1 inference strategies
+
+Sample configs:
+- configs/baseline-train-eval.json
+- configs/baseline-eval-only.json
+
+Runner modes:
+- train
+- eval
+- train_then_eval
+
+Artifacts per run:
+- checkpoint.npz
+- metrics.json
+- config.snapshot.json
 
 ## Gymnasium Environment
 
