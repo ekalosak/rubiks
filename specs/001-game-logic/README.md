@@ -1,5 +1,5 @@
 ---
-status: planned
+status: complete
 created: 2026-03-10
 priority: high
 tags:
@@ -8,7 +8,11 @@ tags:
 - repl
 - ascii
 created_at: 2026-03-10T20:56:25.573590Z
-updated_at: 2026-03-10T20:56:25.573590Z
+updated_at: 2026-03-10T21:13:05.589930Z
+completed_at: 2026-03-10T21:13:05.589930Z
+transitions:
+- status: complete
+  at: 2026-03-10T21:13:05.589930Z
 ---
 
 # Game Logic: Playable Rubik's Cube (2x2x2)
@@ -19,23 +23,23 @@ Build a playable Rubik's Cube core for this repository, starting with a correct 
 
 ## Requirements
 
-- [ ] Implement a Rubik's cube domain object that models cube state and supports every legal move for the 2x2x2 topology.
-- [ ] Define and document move notation supported by the engine (including inverse and double turns where applicable).
-- [ ] Ensure move application is deterministic and composable (sequences produce predictable state transitions).
-- [ ] Provide a simple ASCII renderer that prints an unfolded cube net for the current state.
-- [ ] Add `scramble(n_moves=4)` that applies random valid moves and mutates/returns cube state in a documented way.
-- [ ] Add `is_solved()` that returns true only when all faces are solved.
-- [ ] Implement a REPL for playing the game from the terminal (view state, enter moves, scramble, check solved status, quit/help).
-- [ ] Include input validation and friendly error messages for invalid REPL commands or invalid moves.
-- [ ] Add tests for move correctness, scramble behavior, solved detection, and renderer/repl-critical behavior.
-- [ ] Design public APIs so they are topology-extensible (e.g., 2x2x2 now, 3x3x3 and 4D hypercube variants later) without locking into 2x2x2-only assumptions.
+- [x] Implement a Rubik's cube domain object that models cube state and supports every legal move for the 2x2x2 topology.
+- [x] Define and document move notation supported by the engine (including inverse and double turns where applicable).
+- [x] Ensure move application is deterministic and composable (sequences produce predictable state transitions).
+- [x] Provide a simple ASCII renderer that prints an unfolded cube net for the current state.
+- [x] Add `scramble(n_moves=4)` that applies random valid moves and mutates/returns cube state in a documented way.
+- [x] Add `is_solved()` that returns true only when all faces are solved.
+- [x] Implement a REPL for playing the game from the terminal (view state, enter moves, scramble, check solved status, quit/help).
+- [x] Include input validation and friendly error messages for invalid REPL commands or invalid moves.
+- [x] Add tests for move correctness, scramble behavior, solved detection, and renderer/repl-critical behavior.
+- [x] Design public APIs so they are topology-extensible (e.g., 2x2x2 now, 3x3x3 and 4D hypercube variants later) without locking into 2x2x2-only assumptions.
 
 ## Non-Goals
 
-- [ ] 3D rendering or graphical UI.
-- [ ] RL gym bindings or training pipelines.
-- [ ] Non-cube topologies (pyraminx, megaminx, etc.).
-- [ ] Full support for higher dimensions in this implementation phase (only API readiness is required).
+- [x] 3D rendering or graphical UI.
+- [x] RL gym bindings or training pipelines.
+- [x] Non-cube topologies (pyraminx, megaminx, etc.).
+- [x] Full support for higher dimensions in this implementation phase (only API readiness is required).
 
 ## Technical Notes
 
@@ -46,34 +50,34 @@ Build a playable Rubik's Cube core for this repository, starting with a correct 
 
 ## Acceptance Criteria
 
-- [ ] Fresh cube initializes in solved state and `is_solved()` returns true.
-- [ ] Any legal move changes state appropriately; applying move then inverse restores prior state.
-- [ ] Applying standard identity-equivalent sequences preserves or restores expected state (sanity checks).
-- [ ] `scramble()` with default argument performs exactly 4 random legal moves.
-- [ ] `scramble(n_moves=k)` performs exactly k moves for valid integer k >= 0.
-- [ ] ASCII output is human-readable and consistently reflects internal cube state.
-- [ ] REPL supports at least: `show`, move input, `scramble [n]`, `is_solved`, `help`, `quit`.
-- [ ] Test suite covers core move/inverse properties and edge cases for invalid input.
-- [ ] Architecture and module boundaries permit adding other cube sizes/dimensions without rewriting core abstractions.
+- [x] Fresh cube initializes in solved state and `is_solved()` returns true.
+- [x] Any legal move changes state appropriately; applying move then inverse restores prior state.
+- [x] Applying standard identity-equivalent sequences preserves or restores expected state (sanity checks).
+- [x] `scramble()` with default argument performs exactly 4 random legal moves.
+- [x] `scramble(n_moves=k)` performs exactly k moves for valid integer k >= 0.
+- [x] ASCII output is human-readable and consistently reflects internal cube state.
+- [x] REPL supports at least: `show`, move input, `scramble [n]`, `is_solved`, `help`, `quit`.
+- [x] Test suite covers core move/inverse properties and edge cases for invalid input.
+- [x] Architecture and module boundaries permit adding other cube sizes/dimensions without rewriting core abstractions.
 
 ## Plan
 
-- [ ] Define cube state model, face indexing, and move notation for 2x2x2.
-- [ ] Implement move engine and inverse/double-turn support.
-- [ ] Implement solved-state predicate and scramble utility.
-- [ ] Implement ASCII unfolded-net renderer.
-- [ ] Build terminal REPL command loop and validation.
-- [ ] Add unit/property tests and integration-style REPL tests.
-- [ ] Document usage and extension points in project README or module docs.
+- [x] Define cube state model, face indexing, and move notation for 2x2x2.
+- [x] Implement move engine and inverse/double-turn support.
+- [x] Implement solved-state predicate and scramble utility.
+- [x] Implement ASCII unfolded-net renderer.
+- [x] Build terminal REPL command loop and validation.
+- [x] Add unit/property tests and integration-style REPL tests.
+- [x] Document usage and extension points in project README or module docs.
 
 ## Test
 
-- [ ] Unit tests for each supported move and inverse pairing.
-- [ ] Sequence tests for composability and deterministic behavior.
-- [ ] Scramble tests (move count, legal moves only, deterministic with seed).
-- [ ] Solved-state tests (initial solved, solved after inverse sequences, unsolved after non-identity sequences).
-- [ ] Renderer snapshot/string-shape tests for solved and scrambled states.
-- [ ] REPL tests for command parsing, invalid input handling, and basic play flow.
+- [x] Unit tests for each supported move and inverse pairing.
+- [x] Sequence tests for composability and deterministic behavior.
+- [x] Scramble tests (move count, legal moves only, deterministic with seed).
+- [x] Solved-state tests (initial solved, solved after inverse sequences, unsolved after non-identity sequences).
+- [x] Renderer snapshot/string-shape tests for solved and scrambled states.
+- [x] REPL tests for command parsing, invalid input handling, and basic play flow.
 
 ## Notes
 
