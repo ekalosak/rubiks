@@ -7,7 +7,10 @@ authors = [
     { name = "Eric Kalosa-Kenyon", email = "ekalosak@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "gymnasium>=1.2.1",
+    "numpy>=2.3.3",
+]
 
 [project.scripts]
 rubiks = "rubiks:main"
