@@ -1,0 +1,14 @@
+{
+	"servers": {
+		"lean-spec": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"lean-spec",
+				"mcp"
+			]
+		}
+	},
+	"inputs": []
+}
